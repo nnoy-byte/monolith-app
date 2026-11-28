@@ -21,12 +21,12 @@ jobs:
         java-version: '17'
         distribution: 'temurin'
 
-    - name: Build with Gradle
+    -  name: Build with Gradle
       run: |
         cd project-folder
-        chmod +x gradlew
+        find . -name "gradlew" -exec chmod +x {} \;
+        cd $(find . -name "settings.gradle*" -exec dirname {} \; | head -n 1)
         ./gradlew assembleDebug
-
     - name: Upload APK
       uses: actions/upload-artifact@v4
       with:
